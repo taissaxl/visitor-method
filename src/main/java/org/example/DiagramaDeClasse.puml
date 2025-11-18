@@ -1,0 +1,25 @@
+@startuml
+
+interface Pessoa
+interface Visitor
+
+class PessoaVisitor
+class Cliente
+class Secretario
+class Tosador
+class Pet
+
+Pessoa <|-- Cliente
+Pessoa <|-- Secretario
+Pessoa <|-- Tosador
+
+Visitor <|-- PessoaVisitor
+
+Pessoa ..> Visitor
+Cliente ..> PessoaVisitor
+Secretario ..> PessoaVisitor
+Tosador ..> PessoaVisitor
+
+Cliente --> "1" Pet
+
+@enduml
